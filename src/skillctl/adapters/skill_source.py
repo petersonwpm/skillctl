@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 from pathlib import Path
+from typing import cast
 
 from skillctl.domain.errors import InvalidSkillError, InvalidSkillNameError
 from skillctl.domain.skill import SkillSource
@@ -48,6 +49,6 @@ class MarkdownSkillSourceInspector:
             match = _NAME_LINE.match(line)
             if match is None:
                 continue
-            value = match.group(1).strip().strip("'\"")
+            value = cast(str, match.group(1)).strip().strip("'\"")
             return value or None
         return None

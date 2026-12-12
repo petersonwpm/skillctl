@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
+from typing import override
 
 from skillctl.domain.errors import InvalidSkillNameError
 
@@ -24,7 +25,7 @@ class SkillName:
         if _PATTERN.fullmatch(candidate) is None:
             raise InvalidSkillNameError(
                 f"invalid skill name {self.value!r}: use lowercase letters, digits, "
-                "dots, underscores or hyphens, starting and ending with a letter or digit"
+                + "dots, underscores or hyphens, starting and ending with a letter or digit"
             )
         if candidate != self.value:
             object.__setattr__(self, "value", candidate)
@@ -34,5 +35,6 @@ class SkillName:
         """Build a name from user input, trimming surrounding whitespace."""
         return cls(raw)
 
+    @override
     def __str__(self) -> str:
         return self.value
