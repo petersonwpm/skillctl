@@ -18,7 +18,7 @@ class EnvSettings:
     state_dir: Path
 
     @classmethod
-    def from_env(cls, environ: Mapping[str, str] | None = None) -> "EnvSettings":
+    def from_env(cls, environ: Mapping[str, str] | None = None) -> EnvSettings:
         env = os.environ if environ is None else environ
         return cls(skill_home=_skill_home(env), state_dir=_state_dir(env))
 

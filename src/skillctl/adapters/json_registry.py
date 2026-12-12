@@ -6,7 +6,7 @@ import json
 import os
 import tempfile
 from collections.abc import Callable
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from skillctl.application.ports import RegisteredSkill
@@ -68,10 +68,11 @@ class JsonRegistry:
             )
         raw_skills = payload.get("skills", {})
         if not isinstance(raw_skills, dict):
-            raise RegistryError(f"registry {self._path} has a non-object 'skills' field")
+            raise RegistryError(
+                f"registry {self._path} has a non-object 'skills' field"
+            )
         return {
-            name: self._parse_entry(name, entry)
-            for name, entry in raw_skills.items()
+            name: self._parse_entry(name, entry) for name, entry in raw_skills.items()
         }
 
     def _parse_entry(self, raw_name: str, entry: object) -> RegisteredSkill:
@@ -83,7 +84,9 @@ class JsonRegistry:
         try:
             name = SkillName.parse(raw_name)
         except InvalidSkillNameError as exc:
-            raise RegistryError(f"registry entry {raw_name!r} has an invalid name: {exc}") from exc
+            raise RegistryError(
+                f"registry entry {raw_name!r} has an invalid name: {exc}"
+            ) from exc
         return RegisteredSkill(
             name=name,
             source=Path(raw_source).expanduser().resolve(),
@@ -94,10 +97,7 @@ class JsonRegistry:
     def _save(self, skills: dict[str, RegisteredSkill]) -> None:
         payload = {
             "version": _VERSION,
-            "skills": {
-                name: _serialize(skills[name])
-                for name in sorted(skills)
-            },
+            "skills": {name: _serialize(skills[name]) for name in sorted(skills)},
         }
         self._path.parent.mkdir(parents=True, exist_ok=True)
         tmp_path: Path | None = None
@@ -141,4 +141,4 @@ def _parse_timestamp(raw: object) -> datetime | None:
 
 
 def _utc_now() -> datetime:
-    return datetime.now(timezone.utc)
+    return datetime.now(UTC)

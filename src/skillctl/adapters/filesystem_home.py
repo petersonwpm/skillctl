@@ -22,7 +22,9 @@ class FileSystemSkillHome:
         if not self._root.is_dir():
             return []
         candidates = sorted(self._root.iterdir(), key=lambda path: path.name)
-        return [self._classify(path) for path in candidates if not path.name.startswith(".")]
+        return [
+            self._classify(path) for path in candidates if not path.name.startswith(".")
+        ]
 
     def get(self, name: str) -> HomeEntry | None:
         path = self._root / name

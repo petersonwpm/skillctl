@@ -21,7 +21,9 @@ def test_reads_name_from_frontmatter(tmp_path):
 def test_accepts_quoted_name(tmp_path):
     source = tmp_path / "demo"
     source.mkdir()
-    (source / "SKILL.md").write_text('---\nname: "quoted-name"\n---\n', encoding="utf-8")
+    (source / "SKILL.md").write_text(
+        '---\nname: "quoted-name"\n---\n', encoding="utf-8"
+    )
 
     result = MarkdownSkillSourceInspector().inspect(source)
 

@@ -30,7 +30,7 @@ class SkillName:
             object.__setattr__(self, "value", candidate)
 
     @classmethod
-    def parse(cls, raw: str) -> "SkillName":
+    def parse(cls, raw: str) -> SkillName:
         """Build a name from user input, trimming surrounding whitespace."""
         return cls(raw)
 

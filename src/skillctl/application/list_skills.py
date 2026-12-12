@@ -28,8 +28,7 @@ class ListSkills:
         entries = {entry.name: entry for entry in self._home.scan()}
         names = sorted(set(registered) | set(entries))
         return [
-            self._view(name, registered.get(name), entries.get(name))
-            for name in names
+            self._view(name, registered.get(name), entries.get(name)) for name in names
         ]
 
     def _view(

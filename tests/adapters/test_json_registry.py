@@ -1,5 +1,5 @@
 import json
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import pytest
 
@@ -10,7 +10,7 @@ from skillctl.domain.skill_name import SkillName
 
 class FakeClock:
     def __init__(self) -> None:
-        self._now = datetime(2026, 1, 1, 12, 0, tzinfo=timezone.utc)
+        self._now = datetime(2026, 1, 1, 12, 0, tzinfo=UTC)
 
     def __call__(self) -> datetime:
         current = self._now
