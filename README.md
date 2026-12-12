@@ -10,12 +10,12 @@ typing the source path again.
 skillctl install <path> [--name NAME] [--force]
 skillctl enable <name>
 skillctl disable <name>
-skillctl list [--json] [--no-interactive] [--enabled|--disabled|--all]
+skillctl list [--json] [--no-interactive] [--enabled|--disabled]
 ```
 
 ## Requirements
 
-- Python 3.11 or newer
+- Python 3.12 or newer
 - A POSIX system with symlink support
 
 ## Install
@@ -148,8 +148,9 @@ The registry is a versioned JSON file at
 ```shell
 uv sync
 uv run pytest
-uvx ruff check src tests
-uvx ruff format --check src tests
+uv run ruff check src tests
+uv run ruff format --check src tests
+uv run basedpyright src
 ```
 
 The code follows a small Clean Architecture layering:

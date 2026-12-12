@@ -7,14 +7,18 @@ name = "skillctl"
 version = "0.1.0"
 description = "Manage Agent Skills in a symlink-based skill home."
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 dependencies = []
 
 [project.scripts]
 skillctl = "skillctl.cli.main:run"
 
 [dependency-groups]
-dev = ["pytest>=8.0"]
+dev = [
+  "basedpyright>=1.20",
+  "pytest>=8.0",
+  "ruff>=0.7",
+]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/skillctl"]
@@ -23,3 +27,8 @@ packages = ["src/skillctl"]
 testpaths = ["tests"]
 pythonpath = ["src"]
 addopts = "-q"
+
+[tool.basedpyright]
+include = ["src"]
+pythonVersion = "3.12"
+typeCheckingMode = "recommended"
