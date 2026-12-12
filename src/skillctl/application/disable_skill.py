@@ -29,6 +29,9 @@ class DisableResult:
 class DisableSkill:
     """Remove a skill link, remembering the source for a later enable."""
 
+    _home: SkillHome
+    _registry: Registry
+
     def __init__(self, home: SkillHome, registry: Registry) -> None:
         self._home = home
         self._registry = registry
@@ -49,7 +52,7 @@ class DisableSkill:
             )
         source = self._source_of(entry.target, registered)
         self._home.unlink(name.value)
-        self._registry.upsert(name, source)
+        _ = self._registry.upsert(name, source)
         return DisableResult(Skill(name, source), changed=True)
 
     @staticmethod

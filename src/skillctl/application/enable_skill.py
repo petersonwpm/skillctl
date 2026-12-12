@@ -32,6 +32,10 @@ class EnableResult:
 class EnableSkill:
     """Link a registered skill source into the skill home."""
 
+    _home: SkillHome
+    _registry: Registry
+    _inspector: SourceInspector
+
     def __init__(
         self,
         home: SkillHome,
@@ -54,7 +58,7 @@ class EnableSkill:
             )
         source = self._inspector.inspect(registered.source)
         self._home.link(name.value, source.path)
-        self._registry.upsert(name, source.path)
+        _ = self._registry.upsert(name, source.path)
         return EnableResult(Skill(name, source.path), changed=True)
 
     def _handle_existing(
@@ -77,11 +81,11 @@ class EnableSkill:
         if not entry.target_exists:
             raise InvalidSkillError(
                 f"{name} is a broken link to {target}; "
-                "reinstall it with 'skillctl install <path>'"
+                + "reinstall it with 'skillctl install <path>'"
             )
         self._guard_registered(name, target, registered)
         if registered is None:
-            self._registry.upsert(name, target)
+            _ = self._registry.upsert(name, target)
         return EnableResult(Skill(name, target), changed=False)
 
     @staticmethod
@@ -96,5 +100,5 @@ class EnableSkill:
             return
         raise SkillConflictError(
             f"{name} is linked to {target} but registered to {registered.source}; "
-            "reinstall it with --force to repair the mismatch"
+            + "reinstall it with --force to repair the mismatch"
         )

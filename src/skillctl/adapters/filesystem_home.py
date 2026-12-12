@@ -11,6 +11,8 @@ from skillctl.application.ports import HomeEntry, HomeEntryKind
 class FileSystemSkillHome:
     """A skill home backed by symlinks in a single directory."""
 
+    _root: Path
+
     def __init__(self, root: Path) -> None:
         self._root = root
 

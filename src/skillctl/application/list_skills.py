@@ -19,6 +19,9 @@ from skillctl.domain.skill_name import SkillName
 class ListSkills:
     """Merge registry entries with the current skill home."""
 
+    _home: SkillHome
+    _registry: Registry
+
     def __init__(self, home: SkillHome, registry: Registry) -> None:
         self._home = home
         self._registry = registry
@@ -89,7 +92,7 @@ class ListSkills:
 
 def _is_valid_name(raw: str) -> bool:
     try:
-        SkillName.parse(raw)
+        _ = SkillName.parse(raw)
     except InvalidSkillNameError:
         return False
     return True

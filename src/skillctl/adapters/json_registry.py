@@ -8,6 +8,7 @@ import tempfile
 from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import cast
 
 from skillctl.application.ports import RegisteredSkill
 from skillctl.domain.errors import InvalidSkillNameError, RegistryError
@@ -18,6 +19,9 @@ _VERSION = 1
 
 class JsonRegistry:
     """Persist skill sources in a versioned, atomically written JSON file."""
+
+    _path: Path
+    _clock: Callable[[], datetime]
 
     def __init__(
         self,
@@ -43,8 +47,10 @@ class JsonRegistry:
         now = self._clock()
         canonical = source.expanduser().resolve()
         existing = skills.get(name.value)
-        installed_at = now if existing is None else existing.installed_at
-        updated_at = now
+        installed_at: datetime | None = (
+            now if existing is None else existing.installed_at
+        )
+        updated_at: datetime | None = now
         if existing is not None and existing.source == canonical:
             updated_at = existing.updated_at
         skill = RegisteredSkill(name, canonical, installed_at, updated_at)
@@ -56,29 +62,31 @@ class JsonRegistry:
         if not self._path.exists():
             return {}
         try:
-            payload = json.loads(self._path.read_text(encoding="utf-8"))
+            text = self._path.read_text(encoding="utf-8")
+            payload = cast(object, json.loads(text))
         except (OSError, json.JSONDecodeError) as exc:
             raise RegistryError(f"cannot read registry {self._path}: {exc}") from exc
         if not isinstance(payload, dict):
             raise RegistryError(f"registry {self._path} must contain a JSON object")
-        version = payload.get("version")
+        data = cast(dict[str, object], payload)
+        version = data.get("version")
         if version != _VERSION:
             raise RegistryError(
                 f"unsupported registry version {version!r} in {self._path}; expected {_VERSION}"
             )
-        raw_skills = payload.get("skills", {})
+        raw_skills = data.get("skills", {})
         if not isinstance(raw_skills, dict):
             raise RegistryError(
                 f"registry {self._path} has a non-object 'skills' field"
             )
-        return {
-            name: self._parse_entry(name, entry) for name, entry in raw_skills.items()
-        }
+        skills = cast(dict[str, object], raw_skills)
+        return {name: self._parse_entry(name, entry) for name, entry in skills.items()}
 
     def _parse_entry(self, raw_name: str, entry: object) -> RegisteredSkill:
         if not isinstance(entry, dict):
             raise RegistryError(f"registry entry {raw_name!r} must be a JSON object")
-        raw_source = entry.get("source")
+        fields = cast(dict[str, object], entry)
+        raw_source = fields.get("source")
         if not isinstance(raw_source, str) or not raw_source.strip():
             raise RegistryError(f"registry entry {raw_name!r} is missing a source path")
         try:
@@ -90,8 +98,8 @@ class JsonRegistry:
         return RegisteredSkill(
             name=name,
             source=Path(raw_source).expanduser().resolve(),
-            installed_at=_parse_timestamp(entry.get("installed_at")),
-            updated_at=_parse_timestamp(entry.get("updated_at")),
+            installed_at=_parse_timestamp(fields.get("installed_at")),
+            updated_at=_parse_timestamp(fields.get("updated_at")),
         )
 
     def _save(self, skills: dict[str, RegisteredSkill]) -> None:
@@ -112,7 +120,7 @@ class JsonRegistry:
             ) as handle:
                 tmp_path = Path(handle.name)
                 json.dump(payload, handle, indent=2)
-                handle.write("\n")
+                _ = handle.write("\n")
                 handle.flush()
                 os.fsync(handle.fileno())
             os.replace(tmp_path, self._path)

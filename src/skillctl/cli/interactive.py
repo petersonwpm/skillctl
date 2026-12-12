@@ -19,6 +19,13 @@ InputFn = Callable[[], str]
 class ToggleSession:
     """Repeatedly render the listing and toggle skills selected by number."""
 
+    _list_skills: ListSkills
+    _enable: EnableSkill
+    _disable: DisableSkill
+    _input: InputFn
+    _output: TextIO
+    _color: bool
+
     def __init__(
         self,
         list_skills: ListSkills,
@@ -85,13 +92,13 @@ class ToggleSession:
     def _toggle_use_case(self, view: SkillView) -> None:
         match view.status:
             case SkillStatus.ENABLED:
-                self._disable.execute(view.name)
+                _ = self._disable.execute(view.name)
                 self._info(f"disabled {view.name}")
             case SkillStatus.DISABLED:
-                self._enable.execute(view.name)
+                _ = self._enable.execute(view.name)
                 self._info(f"enabled {view.name}")
             case SkillStatus.BROKEN:
-                self._disable.execute(view.name)
+                _ = self._disable.execute(view.name)
                 self._info(f"disabled broken link {view.name}")
             case SkillStatus.EXTERNAL:
                 self._warn("external skills are not managed by skillctl")
