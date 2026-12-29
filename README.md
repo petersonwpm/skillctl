@@ -20,7 +20,15 @@ skillctl list [--json] [--no-interactive] [--enabled|--disabled]
 
 ## Install
 
-From this repository:
+From GitHub:
+
+```shell
+uv tool install git+https://github.com/petersonwpm/skillctl
+# or
+pipx install git+https://github.com/petersonwpm/skillctl
+```
+
+From a local checkout:
 
 ```shell
 uv tool install --editable .
@@ -42,7 +50,7 @@ The package is also runnable as `python -m skillctl`.
 Install a local skill by linking its directory into `$SKILL_HOME`:
 
 ```shell
-skillctl install ~/labs/skills/teach-me
+skillctl install ~/src/skills/teach-me
 ```
 
 `install` validates that the directory contains a `SKILL.md`, reads the skill
@@ -50,7 +58,7 @@ name from its frontmatter (falling back to the directory name), stores the
 canonical source path in the registry, and creates the symlink:
 
 ```
-teach-me -> /home/user/labs/skills/teach-me
+teach-me -> /home/user/src/skills/teach-me
 ```
 
 Use `--name` to override the name and `--force` to replace a link that already
@@ -65,8 +73,8 @@ skillctl list
 
 ```
  #  STATUS    NAME        SOURCE
- 1  enabled   teach-me    /home/user/labs/skills/teach-me
- 2  disabled  agentops    /home/user/labs/skills/agentops
+ 1  enabled   teach-me    /home/user/src/skills/teach-me
+ 2  disabled  agentops    /home/user/src/skills/agentops
  3  external  caveman     /home/user/.agents/skills/caveman
 
 Toggle [numbers, Enter to quit]:
@@ -127,7 +135,7 @@ The registry is a versioned JSON file at
   "version": 1,
   "skills": {
     "teach-me": {
-      "source": "/home/user/labs/skills/teach-me",
+      "source": "/home/user/src/skills/teach-me",
       "installed_at": "2026-12-12T17:58:13+00:00",
       "updated_at": "2026-12-12T17:58:13+00:00"
     }
