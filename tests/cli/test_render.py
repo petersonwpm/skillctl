@@ -39,8 +39,20 @@ def test_json_contains_status_and_source():
     payload = json.loads(render_json(VIEWS))
 
     assert payload == [
-        {"name": "demo", "status": "enabled", "source": "/src/demo"},
-        {"name": "off", "status": "disabled", "source": None},
+        {
+            "name": "demo",
+            "status": "enabled",
+            "source": "/src/demo",
+            "description": None,
+            "security": None,
+        },
+        {
+            "name": "off",
+            "status": "disabled",
+            "source": None,
+            "description": None,
+            "security": None,
+        },
     ]
 
 
