@@ -2,6 +2,12 @@
 
 from __future__ import annotations
 
+from collections.abc import Sequence
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from skillctl.domain.security import SecurityReport
+
 
 class SkillctlError(Exception):
     """Base class for expected skillctl failures."""
@@ -29,3 +35,39 @@ class ExternalSkillError(SkillctlError):
 
 class RegistryError(SkillctlError):
     """Raised when the registry cannot be read or written safely."""
+
+
+class InvalidSourceError(SkillctlError):
+    """Raised when a skill source specification cannot be parsed."""
+
+
+class UnsupportedSourceError(SkillctlError):
+    """Raised for source kinds that skillctl cannot install yet."""
+
+
+class RemoteSourceError(SkillctlError):
+    """Raised when a remote skill cannot be resolved or downloaded."""
+
+
+class CatalogError(SkillctlError):
+    """Raised when the skills.sh catalog cannot be queried."""
+
+
+class AmbiguousSkillError(SkillctlError):
+    """Raised when a source contains several skills and none was selected."""
+
+    candidates: tuple[str, ...]
+
+    def __init__(self, message: str, candidates: Sequence[str]) -> None:
+        super().__init__(message)
+        self.candidates = tuple(candidates)
+
+
+class RiskySkillError(SkillctlError):
+    """Raised when a skill's security level blocks installation."""
+
+    report: SecurityReport
+
+    def __init__(self, message: str, report: SecurityReport) -> None:
+        super().__init__(message)
+        self.report = report

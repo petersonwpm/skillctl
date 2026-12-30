@@ -94,3 +94,29 @@ def test_rejects_invalid_frontmatter_name(tmp_path):
 
     with pytest.raises(InvalidSkillError, match="invalid skill name"):
         MarkdownSkillSourceInspector().inspect(source)
+
+
+def test_reads_full_metadata_from_frontmatter(tmp_path):
+    source = tmp_path / "demo"
+    source.mkdir()
+    (source / "SKILL.md").write_text(
+        "---\n"
+        "name: demo\n"
+        "description: Demo skill.\n"
+        "license: Apache-2.0\n"
+        "compatibility: Python 3.12\n"
+        "allowed-tools: Bash Read\n"
+        "metadata:\n"
+        "  author: alice\n"
+        "---\n"
+        "# Demo\n",
+        encoding="utf-8",
+    )
+
+    result = MarkdownSkillSourceInspector().inspect(source)
+
+    assert result.metadata.description == "Demo skill."
+    assert result.metadata.license == "Apache-2.0"
+    assert result.metadata.compatibility == "Python 3.12"
+    assert result.metadata.allowed_tools == ("Bash", "Read")
+    assert dict(result.metadata.metadata) == {"author": "alice"}

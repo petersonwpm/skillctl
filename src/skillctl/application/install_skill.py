@@ -14,7 +14,7 @@ from skillctl.application.ports import (
     SourceInspector,
 )
 from skillctl.domain.errors import ExternalSkillError, SkillConflictError
-from skillctl.domain.skill import Skill
+from skillctl.domain.skill import Skill, SkillOrigin
 from skillctl.domain.skill_name import SkillName
 
 
@@ -46,6 +46,7 @@ class InstallSkill:
         source_path: str | Path,
         name: str | None = None,
         force: bool = False,
+        origin: SkillOrigin | None = None,
     ) -> InstallResult:
         source = self._inspector.inspect(Path(source_path))
         chosen = self._choose_name(source.name, name)
@@ -53,9 +54,9 @@ class InstallSkill:
         self._guard_registered(chosen, registered, source.path, force)
         entry = self._home.get(chosen.value)
         if entry is not None:
-            return self._handle_existing(chosen, source.path, entry, force)
+            return self._handle_existing(chosen, source.path, entry, force, origin)
         self._home.link(chosen.value, source.path)
-        _ = self._registry.upsert(chosen, source.path)
+        _ = self._registry.upsert(chosen, source.path, origin)
         return InstallResult(Skill(chosen, source.path), created=True)
 
     @staticmethod
@@ -88,6 +89,7 @@ class InstallSkill:
         source: Path,
         entry: HomeEntry,
         force: bool,
+        origin: SkillOrigin | None = None,
     ) -> InstallResult:
         if entry.kind is HomeEntryKind.DIRECTORY:
             raise ExternalSkillError(
@@ -99,7 +101,7 @@ class InstallSkill:
                 f"{entry.path} already exists and is not a skill link; remove it first"
             )
         if entry.target == source:
-            _ = self._registry.upsert(name, source)
+            _ = self._registry.upsert(name, source, origin)
             return InstallResult(Skill(name, source), created=False)
         if not force:
             raise SkillConflictError(
@@ -108,5 +110,5 @@ class InstallSkill:
             )
         self._home.unlink(name.value)
         self._home.link(name.value, source)
-        _ = self._registry.upsert(name, source)
+        _ = self._registry.upsert(name, source, origin)
         return InstallResult(Skill(name, source), created=True)

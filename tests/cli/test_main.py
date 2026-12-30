@@ -60,6 +60,12 @@ def test_list_json_is_machine_readable(tmp_path, source_skill, capsys):
             "name": "demo",
             "status": "enabled",
             "source": str(source_skill.resolve()),
+            "description": "Demonstration skill.",
+            "security": {
+                "overall": "safe",
+                "remote": "unknown",
+                "local": "safe",
+            },
         }
     ]
 
