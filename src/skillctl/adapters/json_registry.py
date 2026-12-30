@@ -12,9 +12,11 @@ from typing import cast
 
 from skillctl.application.ports import RegisteredSkill
 from skillctl.domain.errors import InvalidSkillNameError, RegistryError
+from skillctl.domain.skill import SkillOrigin, SkillOriginKind
 from skillctl.domain.skill_name import SkillName
 
-_VERSION = 1
+_VERSION = 2
+_SUPPORTED_VERSIONS = {1, 2}
 
 
 class JsonRegistry:
@@ -42,7 +44,12 @@ class JsonRegistry:
         skills = self._load()
         return [skills[name] for name in sorted(skills)]
 
-    def upsert(self, name: SkillName, source: Path) -> RegisteredSkill:
+    def upsert(
+        self,
+        name: SkillName,
+        source: Path,
+        origin: SkillOrigin | None = None,
+    ) -> RegisteredSkill:
         skills = self._load()
         now = self._clock()
         canonical = source.expanduser().resolve()
@@ -53,7 +60,23 @@ class JsonRegistry:
         updated_at: datetime | None = now
         if existing is not None and existing.source == canonical:
             updated_at = existing.updated_at
-        skill = RegisteredSkill(name, canonical, installed_at, updated_at)
+        if origin is not None:
+            effective_origin = origin
+        elif existing is not None and existing.source == canonical:
+            effective_origin = existing.origin
+        else:
+            effective_origin = SkillOrigin.local()
+        if existing is not None and (
+            existing.source != canonical or existing.origin != effective_origin
+        ):
+            updated_at = now
+        skill = RegisteredSkill(
+            name,
+            canonical,
+            installed_at,
+            updated_at,
+            effective_origin,
+        )
         skills[name.value] = skill
         self._save(skills)
         return skill
@@ -70,9 +93,10 @@ class JsonRegistry:
             raise RegistryError(f"registry {self._path} must contain a JSON object")
         data = cast(dict[str, object], payload)
         version = data.get("version")
-        if version != _VERSION:
+        if version not in _SUPPORTED_VERSIONS:
             raise RegistryError(
-                f"unsupported registry version {version!r} in {self._path}; expected {_VERSION}"
+                f"unsupported registry version {version!r} in {self._path}; "
+                + f"expected {_VERSION} (or legacy 1)"
             )
         raw_skills = data.get("skills", {})
         if not isinstance(raw_skills, dict):
@@ -100,6 +124,7 @@ class JsonRegistry:
             source=Path(raw_source).expanduser().resolve(),
             installed_at=_parse_timestamp(fields.get("installed_at")),
             updated_at=_parse_timestamp(fields.get("updated_at")),
+            origin=_parse_origin(raw_name, fields.get("origin")),
         )
 
     def _save(self, skills: dict[str, RegisteredSkill]) -> None:
@@ -130,13 +155,67 @@ class JsonRegistry:
             raise RegistryError(f"cannot write registry {self._path}: {exc}") from exc
 
 
-def _serialize(skill: RegisteredSkill) -> dict[str, str]:
-    payload = {"source": str(skill.source)}
+def _serialize(skill: RegisteredSkill) -> dict[str, object]:
+    payload: dict[str, object] = {
+        "source": str(skill.source),
+        "origin": _serialize_origin(skill.origin),
+    }
     if skill.installed_at is not None:
         payload["installed_at"] = skill.installed_at.isoformat()
     if skill.updated_at is not None:
         payload["updated_at"] = skill.updated_at.isoformat()
     return payload
+
+
+def _serialize_origin(origin: SkillOrigin) -> dict[str, str]:
+    payload: dict[str, str] = {"kind": origin.kind.value}
+    if origin.repo is not None:
+        payload["repo"] = origin.repo
+    if origin.path is not None:
+        payload["path"] = origin.path
+    if origin.ref is not None:
+        payload["ref"] = origin.ref
+    if origin.commit is not None:
+        payload["commit"] = origin.commit
+    if origin.skills_sh_id is not None:
+        payload["skills_sh_id"] = origin.skills_sh_id
+    if origin.url is not None:
+        payload["url"] = origin.url
+    return payload
+
+
+def _parse_origin(raw_name: str, raw: object) -> SkillOrigin:
+    if raw is None:
+        return SkillOrigin.local()
+    if not isinstance(raw, dict):
+        raise RegistryError(f"registry entry {raw_name!r} has a non-object origin")
+    fields = cast(dict[str, object], raw)
+    raw_kind = fields.get("kind")
+    if not isinstance(raw_kind, str):
+        raise RegistryError(f"registry entry {raw_name!r} origin is missing a kind")
+    try:
+        kind = SkillOriginKind(raw_kind)
+    except ValueError as exc:
+        raise RegistryError(
+            f"registry entry {raw_name!r} has an invalid origin kind: {raw_kind!r}"
+        ) from exc
+    values: dict[str, str | None] = {}
+    for key in ("repo", "path", "ref", "commit", "skills_sh_id", "url"):
+        value = fields.get(key)
+        if value is not None and not isinstance(value, str):
+            raise RegistryError(
+                f"registry entry {raw_name!r} origin field {key!r} must be a string"
+            )
+        values[key] = value
+    return SkillOrigin(
+        kind=kind,
+        repo=values["repo"],
+        path=values["path"],
+        ref=values["ref"],
+        commit=values["commit"],
+        skills_sh_id=values["skills_sh_id"],
+        url=values["url"],
+    )
 
 
 def _parse_timestamp(raw: object) -> datetime | None:
