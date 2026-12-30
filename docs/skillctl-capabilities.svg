@@ -1,0 +1,384 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1120" width="1600" height="1120" role="img" aria-labelledby="title desc">
+  <title id="title">skillctl capability map</title>
+  <desc id="desc">A visual overview of skillctl: local, GitHub and skills.sh sources; dual-layer security with a local heuristic scanner and skills.sh remote audits; install gating; atomic managed state with registry v2; and the command deck for install, show, search, audit, list, enable and disable.</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07101d"/>
+      <stop offset="0.55" stop-color="#0b1628"/>
+      <stop offset="1" stop-color="#0e1a2f"/>
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5eead4"/>
+      <stop offset="0.48" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+    <linearGradient id="cardShine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.045"/>
+      <stop offset="0.35" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="accentCyan" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="accentViolet" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#a78bfa"/>
+      <stop offset="1" stop-color="#c084fc"/>
+    </linearGradient>
+    <linearGradient id="accentAmber" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fbbf24"/>
+      <stop offset="1" stop-color="#fb923c"/>
+    </linearGradient>
+    <linearGradient id="accentGreen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#34d399"/>
+      <stop offset="1" stop-color="#2dd4bf"/>
+    </linearGradient>
+
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="1" opacity="0.42"/>
+    </pattern>
+
+    <radialGradient id="glowCyan" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowViolet" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#8b5cf6" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/>
+    </radialGradient>
+
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="16" flood-color="#020617" flood-opacity="0.55"/>
+    </filter>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#020617" flood-opacity="0.4"/>
+    </filter>
+
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+
+    <style>
+      .sans { font-family: Inter, Segoe UI, Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: JetBrains Mono, Fira Code, SFMono-Regular, Consolas, Liberation Mono, monospace; }
+      .step { font-size: 11.5px; font-weight: 700; letter-spacing: 1.8px; }
+      .card-title { font-size: 23px; font-weight: 700; fill: #f8fafc; }
+      .item-title { font-size: 14.5px; font-weight: 650; fill: #f1f5f9; }
+      .body { font-size: 13px; fill: #cbd5e1; }
+      .muted { font-size: 12px; fill: #8292ab; }
+      .micro { font-size: 10.5px; fill: #71819b; }
+      .code { font-size: 12.5px; fill: #bae6fd; }
+      .cmd { font-size: 16.5px; font-weight: 700; }
+      .badge { font-size: 11.5px; fill: #bfdbfe; }
+      .chip { font-size: 11px; fill: #cbd5e1; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="1600" height="1120" fill="url(#bg)"/>
+  <rect x="0" y="0" width="1600" height="1120" fill="url(#grid)"/>
+  <ellipse cx="250" cy="140" rx="520" ry="300" fill="url(#glowCyan)"/>
+  <ellipse cx="1370" cy="250" rx="480" ry="380" fill="url(#glowViolet)"/>
+  <path d="M 0 188 H 1600" stroke="#1e293b" stroke-width="1" opacity="0.7"/>
+
+  <!-- Header -->
+  <rect x="50" y="43" width="236" height="28" rx="14" fill="#0d2737" stroke="#155e75" stroke-width="1"/>
+  <text x="66" y="62" class="sans step" fill="#67e8f9">AGENT SKILLS MANAGER</text>
+  <text x="48" y="137" class="sans" font-size="86" font-weight="800" letter-spacing="-2" fill="url(#titleGrad)">skillctl</text>
+  <text x="52" y="171" class="sans" font-size="20" fill="#cbd5e1">From source to trust — install, preview, audit and manage Agent Skills.</text>
+
+  <!-- Header badges -->
+  <g class="sans badge">
+    <rect x="907" y="43" width="128" height="30" rx="15" fill="#101d32" stroke="#2b3e5f"/>
+    <text x="971" y="63" text-anchor="middle">zero runtime deps</text>
+    <rect x="1045" y="43" width="118" height="30" rx="15" fill="#101d32" stroke="#2b3e5f"/>
+    <text x="1104" y="63" text-anchor="middle">Python 3.12+</text>
+    <rect x="1173" y="43" width="98" height="30" rx="15" fill="#101d32" stroke="#2b3e5f"/>
+    <text x="1222" y="63" text-anchor="middle">offline list</text>
+    <rect x="1281" y="43" width="128" height="30" rx="15" fill="#101d32" stroke="#2b3e5f"/>
+    <text x="1345" y="63" text-anchor="middle">24h audit cache</text>
+    <rect x="1419" y="43" width="131" height="30" rx="15" fill="#101d32" stroke="#2b3e5f"/>
+    <text x="1484" y="63" text-anchor="middle">transactional</text>
+  </g>
+  <text x="1550" y="171" text-anchor="end" class="sans" font-size="13" fill="#64748b">registry v2 · managed sources · dual-layer security · zero runtime dependencies</text>
+
+  <!-- Connecting arrows -->
+  <line x1="382" y1="455" x2="433" y2="455" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="772" y1="455" x2="823" y2="455" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="1162" y1="455" x2="1213" y2="455" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- Card 01: Sources -->
+  <g filter="url(#shadow)">
+    <rect x="50" y="212" width="330" height="486" rx="18" fill="#111b2e" stroke="#263650" stroke-width="1.2"/>
+    <rect x="50" y="212" width="330" height="486" rx="18" fill="url(#cardShine)"/>
+  </g>
+  <rect x="76" y="212" width="278" height="3" rx="1.5" fill="url(#accentCyan)"/>
+  <text x="76" y="249" class="sans step" fill="#38bdf8">01 · SOURCES</text>
+  <text x="76" y="283" class="sans card-title">Bring skills in</text>
+
+  <circle cx="63" cy="321" r="3.5" fill="#38bdf8"/>
+  <text x="80" y="327" class="sans item-title">Local path</text>
+  <text x="80" y="348" class="mono code">~/src/skills/teach-me</text>
+
+  <circle cx="63" cy="382" r="3.5" fill="#38bdf8"/>
+  <text x="80" y="388" class="sans item-title">GitHub</text>
+  <text x="80" y="409" class="mono code">github:owner/repo/path@ref</text>
+  <text x="80" y="428" class="sans muted">URLs · owner/repo shorthand</text>
+
+  <circle cx="63" cy="462" r="3.5" fill="#c084fc"/>
+  <text x="80" y="468" class="sans item-title">skills.sh</text>
+  <text x="80" y="489" class="mono code">skills.sh:owner/repo/skill</text>
+  <text x="80" y="508" class="sans muted">GitHub-backed catalog only</text>
+
+  <circle cx="63" cy="542" r="3.5" fill="#94a3b8"/>
+  <text x="80" y="548" class="sans item-title">External skills</text>
+  <text x="80" y="569" class="sans body">passive <tspan class="mono" fill="#cbd5e1">.skill-lock.json</tspan> lookup</text>
+  <text x="80" y="588" class="sans muted">read-only · never modified</text>
+
+  <rect x="76" y="618" width="278" height="42" rx="10" fill="#2a1f0b" stroke="#854d0e"/>
+  <text x="90" y="635" class="sans" font-size="11.5" font-weight="700" fill="#fcd34d">well-known sources</text>
+  <text x="90" y="651" class="sans" font-size="11.5" fill="#d6c7a1">fail clearly as unsupported in v1</text>
+
+  <!-- Card 02: Dual security -->
+  <g filter="url(#shadow)">
+    <rect x="440" y="212" width="330" height="486" rx="18" fill="#111b2e" stroke="#263650" stroke-width="1.2"/>
+    <rect x="440" y="212" width="330" height="486" rx="18" fill="url(#cardShine)"/>
+  </g>
+  <rect x="466" y="212" width="278" height="3" rx="1.5" fill="url(#accentCyan)"/>
+  <text x="466" y="249" class="sans step" fill="#22d3ee">02 · DUAL SECURITY</text>
+  <text x="466" y="283" class="sans card-title">Two layers of defense</text>
+
+  <text x="466" y="322" class="sans" font-size="11" font-weight="700" letter-spacing="1.4" fill="#67e8f9">LOCAL HEURISTIC SCANNER</text>
+  <g class="sans body" font-size="13.5">
+    <text x="466" y="347">•  remote code execution</text>
+    <text x="466" y="368">•  destructive commands &amp; credentials</text>
+    <text x="466" y="389">•  privilege escalation · hidden Unicode</text>
+    <text x="466" y="410">•  symlink escapes · binary / large files</text>
+  </g>
+
+  <line x1="466" y1="430" x2="744" y2="430" stroke="#263650" stroke-width="1"/>
+  <text x="466" y="458" class="sans" font-size="11" font-weight="700" letter-spacing="1.4" fill="#c4b5fd">SKILLS.SH REMOTE AUDIT</text>
+  <g class="sans body" font-size="13.5">
+    <text x="466" y="483">•  provider verdicts · <tspan fill="#fca5a5">fail → critical</tspan></text>
+    <text x="466" y="504">•  24h cache in <tspan class="mono" font-size="12.5" fill="#cbd5e1">audits.json</tspan></text>
+    <text x="466" y="525">•  network failure → <tspan fill="#cbd5e1">unknown</tspan></text>
+    <text x="466" y="546">•  404 / no audit → <tspan fill="#cbd5e1">pending</tspan></text>
+  </g>
+
+  <rect x="466" y="580" width="278" height="58" rx="12" fill="#17233a" stroke="#334155"/>
+  <text x="480" y="604" class="sans" font-size="13" font-weight="650" fill="#e2e8f0">overall = worst rated level</text>
+  <text x="480" y="624" class="sans" font-size="11.5" fill="#8292ab">across local scan + remote audit</text>
+
+  <!-- Card 03: Install gate -->
+  <g filter="url(#shadow)">
+    <rect x="830" y="212" width="330" height="486" rx="18" fill="#111b2e" stroke="#263650" stroke-width="1.2"/>
+    <rect x="830" y="212" width="330" height="486" rx="18" fill="url(#cardShine)"/>
+  </g>
+  <rect x="856" y="212" width="278" height="3" rx="1.5" fill="url(#accentAmber)"/>
+  <text x="856" y="249" class="sans step" fill="#fbbf24">03 · INSTALL GATE</text>
+  <text x="856" y="283" class="sans card-title">Decide with confidence</text>
+
+  <rect x="856" y="310" width="278" height="60" rx="12" fill="#0e2a23" stroke="#14532d"/>
+  <rect x="856" y="310" width="5" height="60" rx="2.5" fill="#34d399"/>
+  <text x="874" y="337" class="sans" font-size="14" font-weight="700" fill="#6ee7b7">safe · low</text>
+  <text x="874" y="357" class="sans" font-size="12.5" fill="#cbd5e1">install immediately</text>
+
+  <rect x="856" y="380" width="278" height="60" rx="12" fill="#2a210c" stroke="#78350f"/>
+  <rect x="856" y="380" width="5" height="60" rx="2.5" fill="#fbbf24"/>
+  <text x="874" y="407" class="sans" font-size="14" font-weight="700" fill="#fcd34d">medium · high</text>
+  <text x="874" y="427" class="sans" font-size="12.5" fill="#e5d8b8">confirm in TTY or use <tspan class="mono" font-size="11.5">--allow-risky</tspan></text>
+
+  <rect x="856" y="450" width="278" height="60" rx="12" fill="#2b1418" stroke="#7f1d1d"/>
+  <rect x="856" y="450" width="5" height="60" rx="2.5" fill="#f87171"/>
+  <text x="874" y="477" class="sans" font-size="14" font-weight="700" fill="#fca5a5">critical</text>
+  <text x="874" y="497" class="sans" font-size="12.5" fill="#e8c9c9">refused unless <tspan class="mono" font-size="11.5">--allow-risky</tspan></text>
+
+  <rect x="856" y="520" width="278" height="60" rx="12" fill="#182235" stroke="#334155"/>
+  <rect x="856" y="520" width="5" height="60" rx="2.5" fill="#94a3b8"/>
+  <text x="874" y="547" class="sans" font-size="14" font-weight="700" fill="#e2e8f0">unknown · pending</text>
+  <text x="874" y="567" class="sans" font-size="12.5" fill="#cbd5e1">allowed; local scan still applies</text>
+
+  <text x="856" y="620" class="sans" font-size="12.5" fill="#94a3b8"><tspan class="mono" fill="#cbd5e1">--allow-risky</tspan> bypasses the gate</text>
+  <text x="856" y="642" class="sans" font-size="12.5" fill="#94a3b8"><tspan class="mono" fill="#cbd5e1">--no-audit</tspan> skips remote, keeps local scan</text>
+  <text x="856" y="664" class="sans" font-size="12.5" fill="#94a3b8">multi-skill: <tspan class="mono" fill="#cbd5e1">--skill</tspan> · <tspan class="mono" fill="#cbd5e1">--all</tspan> · TTY chooser</text>
+
+  <!-- Card 04: Managed state -->
+  <g filter="url(#shadow)">
+    <rect x="1220" y="212" width="330" height="486" rx="18" fill="#111b2e" stroke="#263650" stroke-width="1.2"/>
+    <rect x="1220" y="212" width="330" height="486" rx="18" fill="url(#cardShine)"/>
+  </g>
+  <rect x="1246" y="212" width="278" height="3" rx="1.5" fill="url(#accentGreen)"/>
+  <text x="1246" y="249" class="sans step" fill="#34d399">04 · MANAGED STATE</text>
+  <text x="1246" y="283" class="sans card-title">Atomic &amp; traceable</text>
+
+  <rect x="1246" y="302" width="278" height="50" rx="10" fill="#0c1627" stroke="#1e4b5f"/>
+  <text x="1258" y="323" class="mono" font-size="12.5" fill="#67e8f9">$STATE/sources/&lt;name&gt;/</text>
+  <text x="1258" y="341" class="sans micro">≤ 1000 files · ≤ 25 MiB · path-safe</text>
+  <text x="1246" y="374" class="sans" font-size="12.5" fill="#94a3b8">staging → validate → atomic move</text>
+
+  <text x="1246" y="404" class="sans" font-size="10.5" font-weight="700" letter-spacing="1.4" fill="#34d399">SYMLINK</text>
+  <text x="1246" y="425" class="mono" font-size="12.5" fill="#cbd5e1">~/.agents/skills/&lt;name&gt;</text>
+
+  <text x="1246" y="456" class="sans" font-size="10.5" font-weight="700" letter-spacing="1.4" fill="#34d399">REGISTRY V2</text>
+  <text x="1246" y="477" class="sans" font-size="12.5" fill="#cbd5e1">source + origin provenance</text>
+  <text x="1246" y="496" class="mono" font-size="11.5" fill="#8292ab">kind · repo · path · ref · commit</text>
+  <text x="1246" y="514" class="mono" font-size="11.5" fill="#8292ab">skills_sh_id · url</text>
+
+  <text x="1246" y="544" class="sans" font-size="10.5" font-weight="700" letter-spacing="1.4" fill="#34d399">AUDIT CACHE</text>
+  <text x="1246" y="564" class="mono" font-size="11.5" fill="#8292ab">audits.json · 24h TTL</text>
+
+  <text x="1246" y="594" class="sans" font-size="10.5" font-weight="700" letter-spacing="1.4" fill="#34d399">STATUSES</text>
+  <g class="mono chip" text-anchor="middle">
+    <rect x="1246" y="602" width="84" height="24" rx="12" fill="#0f2a23" stroke="#14532d"/>
+    <text x="1288" y="618" fill="#6ee7b7">enabled</text>
+    <rect x="1339" y="602" width="84" height="24" rx="12" fill="#2a210c" stroke="#78350f"/>
+    <text x="1381" y="618" fill="#fcd34d">disabled</text>
+    <rect x="1432" y="602" width="84" height="24" rx="12" fill="#2b1418" stroke="#7f1d1d"/>
+    <text x="1474" y="618" fill="#fca5a5">broken</text>
+    <rect x="1246" y="630" width="84" height="24" rx="12" fill="#182235" stroke="#334155"/>
+    <text x="1288" y="646" fill="#cbd5e1">external</text>
+    <rect x="1339" y="630" width="84" height="24" rx="12" fill="#2b1418" stroke="#7f1d1d"/>
+    <text x="1381" y="646" fill="#fca5a5">conflict</text>
+    <rect x="1432" y="630" width="84" height="24" rx="12" fill="#182235" stroke="#334155"/>
+    <text x="1474" y="646" fill="#94a3b8">other</text>
+  </g>
+
+  <!-- Command deck heading -->
+  <text x="50" y="742" class="sans step" fill="#67e8f9">COMMAND DECK</text>
+  <text x="1550" y="742" text-anchor="end" class="sans" font-size="12.5" fill="#64748b">typed requests · clean architecture · cli → application → domain</text>
+
+  <!-- Command tiles -->
+  <g filter="url(#softShadow)">
+    <rect x="50" y="766" width="288" height="252" rx="18" fill="#111b2e" stroke="#263650" stroke-width="1.2"/>
+    <rect x="353" y="766" width="288" height="252" rx="18" fill="#111b2e" stroke="#263650" stroke-width="1.2"/>
+    <rect x="656" y="766" width="288" height="252" rx="18" fill="#111b2e" stroke="#263650" stroke-width="1.2"/>
+    <rect x="959" y="766" width="288" height="252" rx="18" fill="#111b2e" stroke="#263650" stroke-width="1.2"/>
+    <rect x="1262" y="766" width="288" height="252" rx="18" fill="#111b2e" stroke="#263650" stroke-width="1.2"/>
+  </g>
+
+  <!-- Tile 1: install -->
+  <text x="72" y="804" class="mono cmd" fill="#38bdf8">install &lt;source&gt;</text>
+  <text x="72" y="828" class="sans" font-size="12.5" fill="#8292ab">Local · GitHub · skills.sh</text>
+  <line x1="72" y1="844" x2="316" y2="844" stroke="#263650" stroke-width="1"/>
+  <g class="sans body" font-size="12.5">
+    <circle cx="77" cy="866" r="2.5" fill="#38bdf8"/>
+    <text x="90" y="870">transactional staging + validation</text>
+    <circle cx="77" cy="889" r="2.5" fill="#38bdf8"/>
+    <text x="90" y="893" class="mono" font-size="11.5">--preview · --skill · --all</text>
+    <circle cx="77" cy="912" r="2.5" fill="#38bdf8"/>
+    <text x="90" y="916" class="mono" font-size="11.5">--allow-risky · --no-audit</text>
+    <circle cx="77" cy="935" r="2.5" fill="#38bdf8"/>
+    <text x="90" y="939" class="mono" font-size="11.5">--force · --name · --json</text>
+    <circle cx="77" cy="958" r="2.5" fill="#38bdf8"/>
+    <text x="90" y="962">origin recorded in registry v2</text>
+  </g>
+  <text x="72" y="994" class="sans" font-size="11" fill="#64748b">multi-skill safe selection</text>
+
+  <!-- Tile 2: show -->
+  <text x="375" y="804" class="mono cmd" fill="#a78bfa">show &lt;target&gt;</text>
+  <text x="375" y="828" class="sans" font-size="12.5" fill="#8292ab">Preview anything</text>
+  <line x1="375" y1="844" x2="619" y2="844" stroke="#263650" stroke-width="1"/>
+  <g class="sans body" font-size="12.5">
+    <circle cx="380" cy="866" r="2.5" fill="#a78bfa"/>
+    <text x="393" y="870">installed name · local path</text>
+    <circle cx="380" cy="889" r="2.5" fill="#a78bfa"/>
+    <text x="393" y="893">GitHub URL · skills.sh source</text>
+    <circle cx="380" cy="912" r="2.5" fill="#a78bfa"/>
+    <text x="393" y="916">metadata · body · file inventory</text>
+    <circle cx="380" cy="935" r="2.5" fill="#a78bfa"/>
+    <text x="393" y="939">dual-layer security report</text>
+    <circle cx="380" cy="958" r="2.5" fill="#a78bfa"/>
+    <text x="393" y="962" class="mono" font-size="11.5">--full · --json · --skill</text>
+  </g>
+  <text x="375" y="994" class="sans" font-size="11" fill="#64748b">works before or after install</text>
+
+  <!-- Tile 3: search -->
+  <text x="678" y="804" class="mono cmd" fill="#f472b6">search &lt;query&gt;</text>
+  <text x="678" y="828" class="sans" font-size="12.5" fill="#8292ab">Discover on skills.sh</text>
+  <line x1="678" y1="844" x2="922" y2="844" stroke="#263650" stroke-width="1"/>
+  <g class="sans body" font-size="12.5">
+    <circle cx="683" cy="866" r="2.5" fill="#f472b6"/>
+    <text x="696" y="870">catalog results + install counts</text>
+    <circle cx="683" cy="889" r="2.5" fill="#f472b6"/>
+    <text x="696" y="893" class="mono" font-size="11.5">--owner vercel-labs · --limit N</text>
+    <circle cx="683" cy="912" r="2.5" fill="#f472b6"/>
+    <text x="696" y="916" class="mono" font-size="11.5">--json</text>
+    <circle cx="683" cy="935" r="2.5" fill="#f472b6"/>
+    <text x="696" y="939">ids ready for skills.sh: install</text>
+    <circle cx="683" cy="958" r="2.5" fill="#f472b6"/>
+    <text x="696" y="962">clear errors for non-GitHub sources</text>
+  </g>
+  <text x="678" y="994" class="sans" font-size="11" fill="#64748b">search → show → install</text>
+
+  <!-- Tile 4: audit -->
+  <text x="981" y="804" class="mono cmd" fill="#34d399">audit [target]</text>
+  <text x="981" y="828" class="sans" font-size="12.5" fill="#8292ab">Verify before trust</text>
+  <line x1="981" y1="844" x2="1225" y2="844" stroke="#263650" stroke-width="1"/>
+  <g class="sans body" font-size="12.5">
+    <circle cx="986" cy="866" r="2.5" fill="#34d399"/>
+    <text x="999" y="870">local scan + remote audit</text>
+    <circle cx="986" cy="889" r="2.5" fill="#34d399"/>
+    <text x="999" y="893">single target or all installed</text>
+    <circle cx="986" cy="912" r="2.5" fill="#34d399"/>
+    <text x="999" y="916" class="mono" font-size="11.5">--refresh</text>
+    <text x="1070" y="916">bypasses 24h cache</text>
+    <circle cx="986" cy="935" r="2.5" fill="#34d399"/>
+    <text x="999" y="939">show also populates the cache</text>
+    <circle cx="986" cy="958" r="2.5" fill="#34d399"/>
+    <text x="999" y="962" class="mono" font-size="11.5">--json</text>
+    <text x="1054" y="962">· compact summary table</text>
+  </g>
+  <text x="981" y="994" class="sans" font-size="11" fill="#64748b">evidence for every decision</text>
+
+  <!-- Tile 5: lifecycle -->
+  <text x="1284" y="804" class="mono cmd" fill="#fbbf24" font-size="15.5">list · enable · disable</text>
+  <text x="1284" y="828" class="sans" font-size="12.5" fill="#8292ab">Lifecycle control</text>
+  <line x1="1284" y1="844" x2="1528" y2="844" stroke="#263650" stroke-width="1"/>
+  <g class="sans body" font-size="12.5">
+    <circle cx="1289" cy="866" r="2.5" fill="#fbbf24"/>
+    <text x="1302" y="870">SECURITY column + description</text>
+    <circle cx="1289" cy="889" r="2.5" fill="#fbbf24"/>
+    <text x="1302" y="893">list never touches the network</text>
+    <circle cx="1289" cy="912" r="2.5" fill="#fbbf24"/>
+    <text x="1302" y="916">cached audits + fresh local scan</text>
+    <circle cx="1289" cy="935" r="2.5" fill="#fbbf24"/>
+    <text x="1302" y="939">TTY toggle · idempotent commands</text>
+    <circle cx="1289" cy="958" r="2.5" fill="#fbbf24"/>
+    <text x="1302" y="962">external directories stay read-only</text>
+  </g>
+  <text x="1284" y="994" class="sans" font-size="11" fill="#64748b">symlinks in, provenance kept</text>
+
+  <!-- Footer legend -->
+  <text x="50" y="1070" class="sans step" fill="#64748b">SECURITY LEVELS</text>
+  <g class="sans">
+    <rect x="205" y="1050" width="86" height="28" rx="14" fill="#111b2e" stroke="#25324a"/>
+    <circle cx="220" cy="1064" r="4" fill="#34d399"/>
+    <text x="232" y="1068" class="chip" fill="#a7f3d0">safe</text>
+
+    <rect x="299" y="1050" width="86" height="28" rx="14" fill="#111b2e" stroke="#25324a"/>
+    <circle cx="314" cy="1064" r="4" fill="#22d3ee"/>
+    <text x="326" y="1068" class="chip" fill="#a5f3fc">low</text>
+
+    <rect x="393" y="1050" width="86" height="28" rx="14" fill="#111b2e" stroke="#25324a"/>
+    <circle cx="408" cy="1064" r="4" fill="#fbbf24"/>
+    <text x="420" y="1068" class="chip" fill="#fde68a">medium</text>
+
+    <rect x="487" y="1050" width="86" height="28" rx="14" fill="#111b2e" stroke="#25324a"/>
+    <circle cx="502" cy="1064" r="4" fill="#fb923c"/>
+    <text x="514" y="1068" class="chip" fill="#fed7aa">high</text>
+
+    <rect x="581" y="1050" width="86" height="28" rx="14" fill="#111b2e" stroke="#25324a"/>
+    <circle cx="596" cy="1064" r="4" fill="#f87171"/>
+    <text x="608" y="1068" class="chip" fill="#fecaca">critical</text>
+
+    <rect x="675" y="1050" width="86" height="28" rx="14" fill="#111b2e" stroke="#25324a"/>
+    <circle cx="690" cy="1064" r="4" fill="#94a3b8"/>
+    <text x="702" y="1068" class="chip" fill="#e2e8f0">pending</text>
+
+    <rect x="769" y="1050" width="86" height="28" rx="14" fill="#111b2e" stroke="#25324a"/>
+    <circle cx="784" cy="1064" r="4" fill="#64748b"/>
+    <text x="796" y="1068" class="chip" fill="#cbd5e1">unknown</text>
+  </g>
+  <text x="1550" y="1068" text-anchor="end" class="sans" font-size="12" fill="#64748b">clean architecture · zero runtime dependencies · Python 3.12+</text>
+</svg>

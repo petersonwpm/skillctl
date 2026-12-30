@@ -8,6 +8,12 @@ typing the source path again. It can also download skills from GitHub and
 skills.sh, preview them before installing, search the skills.sh catalog, and
 show a combined local and remote security assessment.
 
+<p align="center">
+  <a href="docs/skillctl-capabilities.svg">
+    <img src="docs/skillctl-capabilities.svg" alt="skillctl capability map: sources, dual-layer security, install gate, managed state and command deck" width="100%">
+  </a>
+</p>
+
 ```
 skillctl install <source> [--preview] [--name NAME] [--force]
                 [--skill SKILL | --all] [--allow-risky] [--no-audit] [--json]
